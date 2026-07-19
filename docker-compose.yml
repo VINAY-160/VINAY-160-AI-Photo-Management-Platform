@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  photo-platform:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./storage:/app/storage
+    environment:
+      - UPLOAD_DIR=/app/storage/uploads
+      - THUMBNAIL_DIR=/app/storage/thumbnails
+      - DATABASE_URL=sqlite:////app/storage/photos.db
+      - CHROMA_PERSIST_DIR=/app/storage/chroma
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE_URL=http://photo-platform:8000
+    depends_on:
+      - photo-platform

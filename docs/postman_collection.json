@@ -1,0 +1,74 @@
+{
+  "info": {
+    "name": "AI Photo Management Platform",
+    "description": "PanScience Innovations assessment - Option 2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "Upload Photo",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/photos/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "file", "type": "file", "src": "" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "List Photos",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/photos?skip=0&limit=50"
+      }
+    },
+    {
+      "name": "Get Photo by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/photos/1"
+      }
+    },
+    {
+      "name": "Delete Photo",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/api/v1/photos/1"
+      }
+    },
+    {
+      "name": "Natural Language Search",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/search?q=a dog on a beach&top_k=10"
+      }
+    },
+    {
+      "name": "List Face Clusters",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/clusters"
+      }
+    },
+    {
+      "name": "List Duplicates",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/duplicates"
+      }
+    }
+  ]
+}
